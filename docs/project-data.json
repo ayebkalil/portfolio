@@ -160,5 +160,23 @@
     ],
     "tags": ["Python", "PyTorch", "Hugging Face Transformers", "AraBERT", "Farasa Segmenter", "Scikit-learn", "Pandas"],
     "link": "https://github.com/ayebkalil"
+  },
+  {
+    "id": 10,
+    "title": "PlantGuard — AGRICULTURAL IMAGE ANALYSIS",
+    "role": "Computer Vision & MLOps / <br /> Agricultural Image Analysis",
+    "video": "demos/plantguard.mp4",
+    "domain": "Computer Vision & AgriTech",
+    "badge": "Team Project",
+    "description": "PlantGuard is a team-built computer vision application for agricultural image analysis.",
+    "overview": "PlantGuard is a team-built computer vision application for agricultural image analysis. Its interactive 3D garden leads to four tools that classify apple-leaf conditions, draw boxes around insect pests, map weeds in overhead maize-field images, and classify the visible freshness of apples, bananas, and oranges.",
+    "architecture": "The project covers the full model lifecycle, from dataset preparation and Kaggle experiments to versioned checkpoints and CPU inference.",
+    "highlights": [
+      "MLflow tracks model comparisons, and DVC versions datasets and artifacts.",
+      "GitHub Actions verifies builds and publishes Docker images.",
+      "Prometheus monitors the backend."
+    ],
+    "tags": ["Computer Vision", "MLOps", "Object Detection", "Semantic Segmentation", "Image Classification", "PyTorch", "YOLO11", "ONNX Runtime", "FastAPI", "React", "Three.js", "MLflow", "DVC", "Docker", "GitHub Actions", "AgriTech"],
+    "link": "https://github.com/ayebkalil/PlantGuard"
   }
 ]
