@@ -15,6 +15,7 @@
     @extend %padding-home;
     margin-bottom: 6.4rem;
     display: flex;
+    align-items: flex-start;
     justify-content: space-between;
     @extend %description-12;
     line-height: 1.4;
@@ -73,6 +74,11 @@
     }
 
     .nav {
+      &__name {
+        font: 400 clamp(32px, 2.65vw, 54px)/0.9 $font-bebas;
+        color: $col-white;
+      }
+
       &__folio,
       &__availability {
         color: $col-boulder;
@@ -89,140 +95,96 @@
   }
 
   &__hero {
-    margin-bottom: 9.6rem;
     @extend %padding-home;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: clamp(20px, 1.4vw, 32px);
+    margin-bottom: clamp(32px, 2.5vw, 56px);
 
     .hero {
       &__title {
-        line-height: 0.9;
+        grid-column: 1 / -1;
+        font: 400 32.8rem/0.9 $font-bebas;
+        letter-spacing: -0.105em;
         color: $col-boulder;
 
-        h1 {
-          &.desktop {
-            @include media("<=phone") {
-              display: none;
-            }
-          }
-
-          &.mobile {
-            @extend %title-328;
-            letter-spacing: -0.05em;
-            word-wrap: break-word;
-            @include media(">phone") {
-              display: none;
-            }
-          }
-        }
-
-        .hero__hover {
-          transition: color 0.2s;
-
-          @media (any-pointer: fine) {
-            &:hover {
-              color: $col-gray;
-            }
-          }
-        }
-
-        &__left,
-        &__right,
-        &__dash {
-          display: inline-block;
-          @extend %title-328;
-          letter-spacing: -0.105em;
-        }
-
-        &__dash {
-          transform: scaleX(1.05);
-          will-change: transform;
-
-          &.desktop {
-            @include media("<=tablet") {
-              display: none;
-            }
-          }
-
-          &.tablet {
-            @include media(">tablet") {
-              display: none;
-            }
-          }
+        @include media("<=phone") {
+          font-size: min(32vw, 160px);
         }
 
         &__top {
           display: flex;
+          align-items: center;
           justify-content: space-between;
-          padding-right: 3rem;
+          padding-right: 0.09em;
         }
 
-        &__top,
-        &__bottom {
-          width: 100%;
-
-          &.overflow {
-            display: inline-flex;
-            width: 100%;
-            overflow: hidden;
-          }
+        &__dash {
+          transform: scaleX(1.05);
         }
+      }
 
-        &__bottom {
-          justify-content: space-between;
+      &__line {
+        display: block;
+        overflow: hidden;
+      }
 
-          @include media(">tablet") {
-            display: flex;
-          }
-        }
-        .bottom__left {
-          @extend %title-328;
-          letter-spacing: -0.105em;
-          flex-shrink: 0;
-        }
+      &__word {
+        display: inline-block;
+        white-space: nowrap;
+      }
 
-        .bottom__right {
-          @extend %description-16;
-          position: relative;
-          z-index: 1;
-          max-width: 32.5rem;
-          width: 100%;
-          padding: 2rem 0 5rem;
-          display: flex;
-          flex-direction: column;
+      &__hover {
+        transition: color 0.2s;
 
-          @include media("<=tablet") {
-            max-width: 55rem;
-            padding-bottom: 0;
-          }
-
-          @include media("<=phone") {
-            max-width: 255px;
-            margin-left: auto;
+        @media (any-pointer: fine) {
+          &:hover {
+            color: $col-gray;
           }
         }
       }
 
-      &__paragraph {
+      &__about {
+        display: grid;
+        grid-template-columns: minmax(0, min(38vw, 760px)) minmax(0, min(29vw, 580px));
+        align-items: center;
+        gap: clamp(22px, 2.4vw, 48px);
+
+        @media (max-width: 1000px) {
+          grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        }
+
+        @include media("<=phone") {
+          grid-template-columns: 1fr;
+          gap: 22px;
+        }
+      }
+
+      &__photo {
+        img {
+          display: block;
+          width: 100%;
+          height: auto;
+        }
+      }
+
+      &__bio {
+        font: 400 clamp(16px, 1.23vw, 24px)/1.48 $font-sauce;
         color: $col-gray;
 
-        span {
+        h2 {
+          font: 400 clamp(42px, 4.2vw, 84px)/0.98 $font-bebas;
           text-transform: uppercase;
+          color: $col-white;
+          margin-bottom: 0.25em;
         }
 
-        .first-word {
-          @extend %description-12;
-          color: $col-boulder;
+        h2 + p {
+          color: $col-white;
         }
-      }
 
-      &__scroll {
-        margin-top: auto;
-        color: $col-boulder;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-
-        @include media("<=tablet") {
-          display: none;
+        p + p {
+          margin-top: 0.7em;
         }
       }
     }

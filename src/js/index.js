@@ -168,44 +168,21 @@ export default class Home {
           amount: 0.2,
         },
         ease: "power4.out",
-      })
-      .from(
-        ".hero__title .bottom__right",
-        {
-          duration: 0.8,
-          yPercent: 100,
-          opacity: 0,
-          ease: "power4.out",
-        },
-        "<20%"
-      )
-      .set(".hero__title .overflow", { overflow: "unset" })
-      .from(
-        ".hero__title .mobile",
-        {
-          duration: 0.7,
-          yPercent: 100,
-          stagger: {
-            amount: 0.2,
-          },
-          ease: "power4.out",
-        },
-        "-=1.4"
-      );
-
-    // Safeguard: ensure hero text and description are fully visible
-    setTimeout(() => {
-      const overflows = document.querySelectorAll(".hero__title .overflow");
-      overflows.forEach((o) => (o.style.overflow = "unset"));
-      const titleOverflows = document.querySelectorAll(
-        ".hero__title [title-overflow]"
-      );
-      titleOverflows.forEach((to) => {
-        gsap.set(to, { yPercent: 0, opacity: 1 });
       });
-      const bottomRight = document.querySelector(".hero__title .bottom__right");
-      if (bottomRight) gsap.set(bottomRight, { yPercent: 0, opacity: 1 });
-    }, 1200);
+  }
+
+  heroTextAnimation() {
+    gsap.to(".hero__title__dash", {
+      scrollTrigger: {
+        trigger: ".hero__title",
+        scroller: "[data-scroll-container]",
+        scrub: true,
+        start: "-8% 9%",
+        end: "110% 20%",
+      },
+      scaleX: 4,
+      ease: "none",
+    });
   }
 
   homeAnimations() {
@@ -273,19 +250,6 @@ export default class Home {
     }
   }
 
-  heroTextAnimation() {
-    gsap.to(".hero__title__dash.desktop", {
-      scrollTrigger: {
-        trigger: ".hero__title",
-        scroller: "[data-scroll-container]",
-        scrub: true,
-        start: "-8% 9%",
-        end: "110% 20%",
-      },
-      scaleX: 4,
-      ease: "none",
-    });
-  }
 }
 
 new Home(scroll);
