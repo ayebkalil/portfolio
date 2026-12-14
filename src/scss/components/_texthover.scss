@@ -64,12 +64,6 @@
   }
 
   &__link {
-    pointer-events: none;
-
-    @media (any-pointer: fine) {
-      pointer-events: auto;
-    }
-
     &.gradient {
       .title__main {
         background: $gradient;

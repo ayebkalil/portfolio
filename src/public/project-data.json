@@ -90,6 +90,23 @@
     "link": "https://github.com/ayebkalil"
   },
   {
+    "id": 11,
+    "title": "AI Tutor — INTELLIGENT LEARNING ASSISTANT",
+    "role": "AI & Full-Stack Developer / <br /> Educational Technology",
+    "video": "demos/ai-tutor.mp4",
+    "domain": "AI-Powered Learning Platform",
+    "badge": "Functional Prototype",
+    "description": "A bilingual study assistant that turns course PDFs into conversations, quizzes, and practice exams.",
+    "overview": "Students upload a course PDF and ask questions in English or French. AI Tutor cites the page behind each answer, reads explanations aloud, and builds practice quizzes from the material.",
+    "architecture": "Django and FastAPI connect locally hosted language models to a retrieval pipeline that searches course material with FAISS and SQLite FTS5.",
+    "highlights": [
+      "Students can take timed exams, review explanations for each answer, and track progress by topic.",
+      "Kokoro provides English and French narration. Local models run on CPU or GPU without paid AI APIs."
+    ],
+    "tags": ["Python", "Django", "FastAPI", "RAG", "LLMs", "NLP", "FAISS", "Kokoro"],
+    "link": "https://github.com/ayebkalil/ai-tutoring-system"
+  },
+  {
     "id": 6,
     "title": "Parkinson’s Prognosis — MULTIMODAL LONGITUDINAL DEEP LEARNING",
     "role": "Clinical Deep Learning / <br /> Mixture-of-Experts & Transformers",
